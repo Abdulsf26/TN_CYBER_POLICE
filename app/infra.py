@@ -2,7 +2,7 @@
 the reference websites that are switched on, and the local intelligence lists.
 
 Every connection has a confidence: weight of its kind times reliability of its source, combined in tuning.py.
-How strong a connection is follows what investigators report as reliable (CORRELATION_RESEARCH.md): the same payment or contact
+How strong a connection is follows what investigators report as reliable: the same payment or contact
 identifier, analytics account or private certificate is strong; one shared IP address or nameserver alone is weak, because
 unrelated websites share hosting. Addresses of delivery networks and crowded hosting are counted, not listed.
 """

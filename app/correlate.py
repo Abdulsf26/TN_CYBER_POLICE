@@ -3,7 +3,7 @@
 correlation.txt in the project was empty, so this implements only the part that needs no further decisions: two sources are
 linked when the same normalised identifier occurs in both, and identifiers are linked when they stand in the same record.
 Very common values are set aside so they cannot join unrelated people, and identifiers that belong to the complainant are left out.
-Websites are connected separately, by infrastructure, payment, contact and text (profile.relations). See CORRELATION_RESEARCH.md.
+Websites are connected separately, by infrastructure, payment, contact and text (profile.relations).
 """
 from collections import defaultdict
 

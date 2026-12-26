@@ -2,7 +2,7 @@
 
 Every decision becomes a lesson: the signs of that moment, what the engine said, what the officer decided. The learned
 state is always calculated again from all lessons that are switched on, so a lesson that is switched off is fully gone.
-Steps follow AROW: a sign never judged before moves easily, one confirmed often hardly moves. NOTES.txt, chapters 1C, 3, 4.
+Steps follow AROW: a sign never judged before moves easily, one confirmed often hardly moves.
 """
 import json
 import math

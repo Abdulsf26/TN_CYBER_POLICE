@@ -1,6 +1,6 @@
 """Which of the 21 website types is this? Twelve inputs, each with a ceiling, added up as log-odds.
 
-Two questions are answered separately (reasons and sources: NOTES.txt):
+Two questions are answered separately:
   1. harmful or not   H = start + sum over inputs of trust x ceiling(sum of its signs);  P = 1 / (1 + e^-H)
   2. which type       S = sum over inputs of trust x ceiling(sum of its signs);          P = softmax(S)
 A sign is {"k": key, "say": words for the officer, "h": points for harmful, "t": {type: points}}.
@@ -56,7 +56,7 @@ TOPIC = {  # words in the domain name. The path is left out on purpose: it misle
 STORY_SHARE = {"fraud_payment": .25, "fake_bank": .5, "phishing": .6, "illegal": .8}  # every victim mentions a bank or UPI
 
 
-# ---- word models (weights only, trained on public data; see NOTES.txt) ----
+# ---- word models (weights only, trained on public data) ----
 
 @functools.lru_cache(4)
 def model(name):

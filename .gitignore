@@ -21,5 +21,3 @@ data/
 .pytest_cache/
 build/
 dist/
-CHECKLIST_RESULTS.md
-windows/CyberPatrol-Setup.exe

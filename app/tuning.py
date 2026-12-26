@@ -4,7 +4,7 @@ No single source is believed blindly. Every finding gets a confidence of 0 to 99
   one connection   = weight of its kind x reliability of its source
   several of them  = 1 - (1-a)(1-b)..., so independent findings support each other but never reach certainty
   a red flag       = weight x confidence of the evidence behind it; only a person can set it to 100 or to 0
-The numbers are starting values, chosen from what investigators report (CORRELATION_RESEARCH.md), not measured.
+The numbers are starting values, chosen from what investigators report, not measured.
 """
 import time
 
