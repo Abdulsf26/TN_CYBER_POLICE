@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a fraudulent website</title>
+<link rel="icon" href="tn-emblem.png">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<header><div class="in"><div class="brand"><img src="tn-emblem.png" alt="TAMIL_NADU_EMBLEM" width="50" height="55"><span><strong data-t="brand"></strong><small data-t="dept"></small></span></div><div class="langs" role="group" aria-label="Language / மொழி"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button></div></div></header>
+<p id="demo" class="demo" hidden><span class="in" data-t="demo"></span></p>
+<main class="in">
+  <section id="file">
+    <h1 data-t="title"></h1>
+    <form id="f" novalidate>
+      <fieldset class="how"><legend data-t="how"></legend>
+        <label><input type="radio" name="how" value="type" checked><span data-t="type"></span></label>
+        <label><input type="radio" name="how" value="speak"><span data-t="speak"></span></label>
+      </fieldset>
+      <label class="agree"><input type="checkbox" id="agree" required><span><span data-t="agree"></span> <a id="policy" href="legal.html#privacy" target="_blank" data-t="policy"></a></span></label>
+      <div id="voice" hidden>
+        <label for="lang" data-t="spoken"></label>
+        <select id="lang"><option value="ta">தமிழ்</option><option value="en">English</option></select>
+        <p class="hint" data-t="voicehint"></p>
+        <div class="row"><button type="button" id="rec" class="rec"></button><span class="or" data-t="or"></span><label class="pick"><input type="file" id="up" accept="audio/*,.m4a,.ogg,.opus,.webm,.amr"><span data-t="upload"></span></label></div>
+        <audio id="play" controls hidden></audio>
+        <p id="vs" class="state" role="status" aria-live="polite"></p>
+      </div>
+      <div id="words">
+        <label for="text" data-t="what"></label>
+        <p class="hint" id="th"></p>
+        <textarea id="text" rows="8" maxlength="6000" aria-describedby="th"></textarea>
+      </div>
+      <label for="website" data-t="site"></label>
+      <input id="website" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="500" placeholder="ABC.COM">
+      <div class="cols">
+        <div><label for="amount" data-t="amount"></label><input id="amount" placeholder="5000" inputmode="decimal" autocomplete="off" maxlength="20"></div>
+        <div><label for="name" data-t="name"></label><input id="name" placeholder="ABC" autocomplete="name" maxlength="80"></div>
+        <div><label for="mobile" data-t="mobile"></label><input id="mobile" placeholder="9876543210" type="tel" autocomplete="tel" maxlength="20"></div>
+      </div>
+      <p class="hint" data-t="never"></p>
+      <p id="err" class="err" role="alert" hidden></p>
+      <button id="send" class="main" data-t="send"></button>
+    </form>
+  </section>
+  <section id="done" hidden>
+    <h1 tabindex="-1" data-t="done"></h1>
+    <p data-t="keep"></p>
+    <div class="ticket"><b id="no"></b><button type="button" id="copy" data-t="copy"></button></div>
+    <h2 data-t="next"></h2>
+    <ol id="steps" class="steps"></ol>
+    <button type="button" id="again" class="plain" data-t="again"></button>
+  </section>
+  <section class="track">
+    <h2 data-t="track"></h2>
+    <form id="t" class="row"><label for="ticket" class="sr" data-t="ticket"></label><input id="ticket" autocomplete="off" autocapitalize="characters" placeholder="CP-20261223-ABCD1234"><button class="plain" data-t="show"></button></form>
+    <p id="terr" class="err" role="alert" hidden></p>
+    <ol id="tsteps" class="steps"></ol>
+    <form id="r" hidden><h3 data-t="wish"></h3><ul id="rlist"></ul>
+      <label for="kind" data-t="kind"></label><select id="kind"></select>
+      <label for="rtext" data-t="detail"></label><input id="rtext" maxlength="1000" autocomplete="off">
+      <p id="rerr" class="err" role="alert" hidden></p><button class="plain" data-t="sendwish"></button></form>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script src="portal.js"></script>
+<script src="foot.js"></script>
+</body>
+</html>

@@ -1,0 +1,733 @@
+{
+ "*": {
+  "registration": {
+   "registrar": "Practice Registrar C",
+   "created": "2024-07-06T08:00:00",
+   "expires": "2025-07-06T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "192.0.2.10"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "192.0.2.10",
+    "organisation": "Practice Hosting Three",
+    "as_name": "Practice Hosting Three",
+    "asn": "AS64502",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "sbi-kyc-update.test": {
+  "registration": {
+   "registrar": "Practice Registrar A",
+   "created": "2026-12-14T08:00:00",
+   "expires": "2027-12-14T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.shady-dns.example",
+    "ns2.shady-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "203.0.113.66"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.shady-dns.example",
+    "ns2.shady-dns.example"
+   ],
+   "MX": [
+    "10 mail.shady-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "203.0.113.66",
+    "organisation": "Practice Hosting One",
+    "as_name": "Practice Hosting One",
+    "asn": "AS64500",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "lotus-trade.test": {
+  "registration": {
+   "registrar": "Practice Registrar A",
+   "created": "2026-11-12T08:00:00",
+   "expires": "2027-11-12T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.shady-dns.example",
+    "ns2.shady-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "203.0.113.66"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.shady-dns.example",
+    "ns2.shady-dns.example"
+   ],
+   "MX": [
+    "10 mail.shady-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "203.0.113.66",
+    "organisation": "Practice Hosting One",
+    "as_name": "Practice Hosting One",
+    "asn": "AS64500",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "trusted": true,
+   "issuer": "Practice CA",
+   "subject": "CN=lotus-shared",
+   "valid_from": "2026-11-12T08:00:00",
+   "valid_to": "2027-03-01T00:00:00",
+   "names": [],
+   "sha256": "f30c2f0913eaa5c3c3d8be37dce4a06d5540504916dfc34b007fdd90fd9fb241"
+  },
+  "after_change": {
+   "registration": {
+    "registrar": "Practice Registrar B",
+    "created": "2026-11-12T08:00:00",
+    "expires": "2027-11-12T08:00:00",
+    "status": [
+     "client transfer prohibited"
+    ],
+    "nameservers": [
+     "ns1.plain-dns.example",
+     "ns2.plain-dns.example"
+    ],
+    "abuse_email": "abuse@registrar.example",
+    "registrant": [],
+    "registrant_hidden": true,
+    "contact_email": null
+   },
+   "dns": {
+    "A": [
+     "198.51.100.23"
+    ],
+    "AAAA": [],
+    "CNAME": [],
+    "NS": [
+     "ns1.plain-dns.example",
+     "ns2.plain-dns.example"
+    ],
+    "MX": [
+     "10 mail.plain-dns.example"
+    ],
+    "TXT": []
+   },
+   "dns_errors": [],
+   "ips": [
+    {
+     "ip": "198.51.100.23",
+     "organisation": "Practice Hosting Two",
+     "as_name": "Practice Hosting Two",
+     "asn": "AS64501",
+     "country": "ZZ",
+     "abuse_email": "abuse@hosting.example"
+    }
+   ],
+   "tls": {
+    "trusted": true,
+    "issuer": "Practice CA",
+    "subject": "CN=lotus-new",
+    "valid_from": "2026-11-12T08:00:00",
+    "valid_to": "2027-03-01T00:00:00",
+    "names": [],
+    "sha256": "60c7ef1d206a864550b15658bbb2d0cfee10e94258b16f00d0cf32cc7fc92190"
+   }
+  }
+ },
+ "lotus-trade-vip.test": {
+  "registration": {
+   "registrar": "Practice Registrar A",
+   "created": "2026-11-13T08:00:00",
+   "expires": "2027-11-13T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.shady-dns.example",
+    "ns2.shady-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "203.0.113.67"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.shady-dns.example",
+    "ns2.shady-dns.example"
+   ],
+   "MX": [
+    "10 mail.shady-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "203.0.113.67",
+    "organisation": "Practice Hosting One",
+    "as_name": "Practice Hosting One",
+    "asn": "AS64500",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "trusted": true,
+   "issuer": "Practice CA",
+   "subject": "CN=lotus-shared",
+   "valid_from": "2026-11-13T08:00:00",
+   "valid_to": "2027-03-01T00:00:00",
+   "names": [],
+   "sha256": "f30c2f0913eaa5c3c3d8be37dce4a06d5540504916dfc34b007fdd90fd9fb241"
+  }
+ },
+ "festive-megasale.test": {
+  "registration": {
+   "registrar": "Practice Registrar B",
+   "created": "2026-12-06T08:00:00",
+   "expires": "2027-12-06T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "198.51.100.40"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "198.51.100.40",
+    "organisation": "Practice Hosting Two",
+    "as_name": "Practice Hosting Two",
+    "asn": "AS64501",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "offer-link.test": {
+  "registration": {
+   "registrar": "Practice Registrar B",
+   "created": "2026-12-07T08:00:00",
+   "expires": "2027-12-07T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "198.51.100.40"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "198.51.100.40",
+    "organisation": "Practice Hosting Two",
+    "as_name": "Practice Hosting Two",
+    "asn": "AS64501",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "quick-loan-desk.test": {
+  "registration": {
+   "registrar": "Practice Registrar B",
+   "created": "2026-08-25T08:00:00",
+   "expires": "2027-08-25T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "198.51.100.51"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "198.51.100.51",
+    "organisation": "Practice Hosting Two",
+    "as_name": "Practice Hosting Two",
+    "asn": "AS64501",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "easytask-jobs.test": {
+  "registration": {
+   "registrar": "Practice Registrar B",
+   "created": "2026-11-20T08:00:00",
+   "expires": "2027-11-20T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "198.51.100.52"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "198.51.100.52",
+    "organisation": "Practice Hosting Two",
+    "as_name": "Practice Hosting Two",
+    "asn": "AS64501",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "incometax-refund-desk.test": {
+  "registration": {
+   "registrar": "Practice Registrar A",
+   "created": "2026-12-17T08:00:00",
+   "expires": "2027-12-17T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.shady-dns.example",
+    "ns2.shady-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "203.0.113.66"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.shady-dns.example",
+    "ns2.shady-dns.example"
+   ],
+   "MX": [
+    "10 mail.shady-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "203.0.113.66",
+    "organisation": "Practice Hosting One",
+    "as_name": "Practice Hosting One",
+    "asn": "AS64500",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "lucky-bet777.test": {
+  "registration": {
+   "registrar": "Practice Registrar B",
+   "created": "2026-02-26T08:00:00",
+   "expires": "2027-02-26T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "198.51.100.77"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "198.51.100.77",
+    "organisation": "Practice Hosting Two",
+    "as_name": "Practice Hosting Two",
+    "asn": "AS64501",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "chennai-books.test": {
+  "registration": {
+   "registrar": "Practice Registrar C",
+   "created": "2016-04-19T08:00:00",
+   "expires": "2017-04-19T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [
+    "Chennai Books"
+   ],
+   "registrant_hidden": false,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "192.0.2.80"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "192.0.2.80",
+    "organisation": "Practice Hosting Three",
+    "as_name": "Practice Hosting Three",
+    "asn": "AS64502",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "trusted": true,
+   "issuer": "Practice CA",
+   "subject": "CN=chennai-books.test",
+   "valid_from": "2016-04-19T08:00:00",
+   "valid_to": "2027-03-01T00:00:00",
+   "names": [],
+   "sha256": "dfd86f9a23f9af87d648a6af67b65e37e5b1a3da16cfcefff962319777b36dbf"
+  }
+ },
+ "lucky-bet778.test": {
+  "registration": {
+   "registrar": "Practice Registrar B",
+   "created": "2026-12-10T08:00:00",
+   "expires": "2027-12-10T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "198.51.100.78"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "198.51.100.78",
+    "organisation": "Practice Hosting Two",
+    "as_name": "Practice Hosting Two",
+    "asn": "AS64501",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "luckybet777.test": {
+  "registration": {
+   "registrar": "Practice Registrar B",
+   "created": "2026-12-21T08:00:00",
+   "expires": "2027-12-21T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "203.0.113.90"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "203.0.113.90",
+    "organisation": "Practice Hosting One",
+    "as_name": "Practice Hosting One",
+    "asn": "AS64501",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ },
+ "lucky-bet779.test": {
+  "registration": {
+   "registrar": "Practice Registrar B",
+   "created": "2026-12-22T08:00:00",
+   "expires": "2027-12-21T08:00:00",
+   "status": [
+    "client transfer prohibited"
+   ],
+   "nameservers": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "abuse_email": "abuse@registrar.example",
+   "registrant": [],
+   "registrant_hidden": true,
+   "contact_email": null
+  },
+  "dns": {
+   "A": [
+    "203.0.113.91"
+   ],
+   "AAAA": [],
+   "CNAME": [],
+   "NS": [
+    "ns1.plain-dns.example",
+    "ns2.plain-dns.example"
+   ],
+   "MX": [
+    "10 mail.plain-dns.example"
+   ],
+   "TXT": []
+  },
+  "dns_errors": [],
+  "ips": [
+   {
+    "ip": "203.0.113.91",
+    "organisation": "Practice Hosting One",
+    "as_name": "Practice Hosting One",
+    "asn": "AS64501",
+    "country": "ZZ",
+    "abuse_email": "abuse@hosting.example"
+   }
+  ],
+  "tls": {
+   "error": "no HTTPS service"
+  }
+ }
+}

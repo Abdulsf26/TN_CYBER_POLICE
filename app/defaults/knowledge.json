@@ -1,0 +1,1971 @@
+{
+ "version": 3,
+ "levels": [
+  {
+   "name": "Low",
+   "from": 0
+  },
+  {
+   "name": "Medium",
+   "from": 20
+  },
+  {
+   "name": "High",
+   "from": 45
+  },
+  {
+   "name": "Critical",
+   "from": 70
+  }
+ ],
+ "actions": {
+  "Low": "Monitor",
+  "Medium": "Verify",
+  "High": "Notice",
+  "Critical": "Block"
+ },
+ "flags": [
+  {
+   "id": "d_recent",
+   "group": "domain",
+   "label": "Domain recently registered",
+   "weight": 8,
+   "enabled": true,
+   "params": {
+    "days": 180
+   },
+   "family": "age"
+  },
+  {
+   "id": "d_privacy",
+   "group": "domain",
+   "label": "Registration details unavailable or privacy protected",
+   "weight": 3,
+   "enabled": true,
+   "family": "age"
+  },
+  {
+   "id": "d_infra_change",
+   "group": "domain",
+   "label": "Suspicious or frequently changing hosting",
+   "weight": 4,
+   "enabled": true,
+   "params": {
+    "changes": 2
+   },
+   "family": "moving"
+  },
+  {
+   "id": "d_bad_host",
+   "group": "domain",
+   "label": "Hosting or IP address associated with known malicious infrastructure",
+   "weight": 8,
+   "enabled": true,
+   "family": "neighbours"
+  },
+  {
+   "id": "d_shared_infra",
+   "group": "domain",
+   "label": "Several suspicious domains on common infrastructure",
+   "weight": 6,
+   "enabled": true,
+   "params": {
+    "domains": 2
+   },
+   "family": "neighbours"
+  },
+  {
+   "id": "d_lookalike",
+   "group": "domain",
+   "label": "Look-alike or typosquatting name",
+   "weight": 9,
+   "enabled": true,
+   "min_level": "Medium",
+   "family": "identity"
+  },
+  {
+   "id": "d_blacklist",
+   "group": "domain",
+   "label": "Blacklist or threat-intelligence match",
+   "weight": 10,
+   "enabled": true,
+   "min_level": "High",
+   "family": "lists"
+  },
+  {
+   "id": "d_tls",
+   "group": "domain",
+   "label": "Suspicious or missing SSL/TLS certificate",
+   "weight": 4,
+   "enabled": true
+  },
+  {
+   "id": "d_dns_change",
+   "group": "domain",
+   "label": "Frequent DNS or IP changes",
+   "weight": 4,
+   "enabled": true,
+   "params": {
+    "changes": 2
+   },
+   "family": "moving"
+  },
+  {
+   "id": "c_claims",
+   "group": "content",
+   "label": "False or misleading claims",
+   "weight": 5,
+   "enabled": true,
+   "family": "promise"
+  },
+  {
+   "id": "c_fake_identity",
+   "group": "content",
+   "label": "Fake government, financial or institutional identity",
+   "weight": 9,
+   "enabled": true,
+   "min_level": "Medium",
+   "family": "identity"
+  },
+  {
+   "id": "c_offers",
+   "group": "content",
+   "label": "Unrealistic offers or returns",
+   "weight": 8,
+   "enabled": true,
+   "family": "promise"
+  },
+  {
+   "id": "c_urgent",
+   "group": "content",
+   "label": "Urgent payment demand or threat",
+   "weight": 7,
+   "enabled": true
+  },
+  {
+   "id": "c_sensitive",
+   "group": "content",
+   "label": "Requests for sensitive information",
+   "weight": 8,
+   "enabled": true,
+   "family": "secrets"
+  },
+  {
+   "id": "c_support",
+   "group": "content",
+   "label": "Suspicious customer-support contact details",
+   "weight": 5,
+   "enabled": true
+  },
+  {
+   "id": "c_login",
+   "group": "content",
+   "label": "Fake login or credential collection page",
+   "weight": 9,
+   "enabled": true,
+   "min_level": "High",
+   "family": "secrets"
+  },
+  {
+   "id": "c_brand",
+   "group": "content",
+   "label": "Branding does not match the domain",
+   "weight": 7,
+   "enabled": true,
+   "family": "identity"
+  },
+  {
+   "id": "c_redirect",
+   "group": "content",
+   "label": "Suspicious redirect, or another page for phones",
+   "weight": 4,
+   "enabled": true
+  },
+  {
+   "id": "c_new_risky",
+   "group": "content",
+   "label": "New website with high-risk content",
+   "weight": 7,
+   "enabled": true,
+   "family": "age"
+  },
+  {
+   "id": "c_similar",
+   "group": "content",
+   "label": "Content matches a previously reported website",
+   "weight": 8,
+   "enabled": true,
+   "params": {
+    "similarity": 0.6
+   },
+   "family": "copy"
+  },
+  {
+   "id": "c_phish",
+   "group": "content",
+   "label": "Page looks like known phishing pages",
+   "weight": 9,
+   "enabled": true,
+   "family": "identity"
+  },
+  {
+   "id": "c_malware",
+   "group": "content",
+   "label": "Asks to install an app file or remote-access tool",
+   "weight": 8,
+   "enabled": true,
+   "min_level": "High"
+  },
+  {
+   "id": "p_anonymous",
+   "group": "payment",
+   "label": "Anonymous fund transfer mechanism",
+   "weight": 8,
+   "enabled": true,
+   "family": "trace"
+  },
+  {
+   "id": "p_personal",
+   "group": "payment",
+   "label": "Payment to a personal or individual account",
+   "weight": 7,
+   "enabled": true,
+   "family": "payee"
+  },
+  {
+   "id": "p_third_party",
+   "group": "payment",
+   "label": "Payment to an unrelated third-party beneficiary",
+   "weight": 7,
+   "enabled": true,
+   "family": "payee"
+  },
+  {
+   "id": "p_upi_mismatch",
+   "group": "payment",
+   "label": "UPI ID does not match the claimed business",
+   "weight": 7,
+   "enabled": true,
+   "family": "payee"
+  },
+  {
+   "id": "p_multiple",
+   "group": "payment",
+   "label": "Several unrelated UPI IDs or accounts",
+   "weight": 5,
+   "enabled": true,
+   "params": {
+    "ids": 2
+   },
+   "family": "many"
+  },
+  {
+   "id": "p_link",
+   "group": "payment",
+   "label": "Payment link leads to an unknown or suspicious domain",
+   "weight": 7,
+   "enabled": true,
+   "family": "gateway"
+  },
+  {
+   "id": "p_gateway_unknown",
+   "group": "payment",
+   "label": "Suspicious or unidentified payment gateway",
+   "weight": 6,
+   "enabled": true,
+   "family": "gateway"
+  },
+  {
+   "id": "p_gateway_illegal",
+   "group": "payment",
+   "label": "Illegal or unauthorised payment gateway integration",
+   "weight": 9,
+   "enabled": true,
+   "family": "gateway"
+  },
+  {
+   "id": "p_gateway_mismatch",
+   "group": "payment",
+   "label": "Payment gateway and domain mismatch",
+   "weight": 6,
+   "enabled": true,
+   "family": "gateway"
+  },
+  {
+   "id": "p_other_domain",
+   "group": "payment",
+   "label": "Payment page hosted on a different suspicious domain",
+   "weight": 7,
+   "enabled": true,
+   "family": "gateway"
+  },
+  {
+   "id": "p_crypto",
+   "group": "payment",
+   "label": "Cryptocurrency-only or hard-to-trace payment",
+   "weight": 8,
+   "enabled": true,
+   "family": "trace"
+  },
+  {
+   "id": "p_giftcard",
+   "group": "payment",
+   "label": "Payment by gift card or voucher",
+   "weight": 9,
+   "enabled": true,
+   "family": "trace"
+  },
+  {
+   "id": "p_qr",
+   "group": "payment",
+   "label": "QR code with unidentified beneficiary",
+   "weight": 5,
+   "enabled": true,
+   "family": "payee"
+  },
+  {
+   "id": "p_inconsistent",
+   "group": "payment",
+   "label": "Payment method does not fit the claimed business",
+   "weight": 5,
+   "enabled": true
+  },
+  {
+   "id": "p_changes",
+   "group": "payment",
+   "label": "Repeated changes in payment identifiers",
+   "weight": 6,
+   "enabled": true,
+   "params": {
+    "changes": 1
+   },
+   "family": "many"
+  },
+  {
+   "id": "p_embedded",
+   "group": "payment",
+   "label": "Payment details shown only in text or images, not in a payment interface",
+   "weight": 4,
+   "enabled": true
+  },
+  {
+   "id": "i_complaints",
+   "group": "intelligence",
+   "label": "Named in previous NCRP complaints",
+   "weight": 6,
+   "enabled": true
+  },
+  {
+   "id": "i_reports",
+   "group": "intelligence",
+   "label": "Named in previous internal reports",
+   "weight": 6,
+   "enabled": true,
+   "family": "lists"
+  },
+  {
+   "id": "i_action",
+   "group": "intelligence",
+   "label": "Previous blocking or takedown action",
+   "weight": 9,
+   "enabled": true
+  },
+  {
+   "id": "i_blacklisted",
+   "group": "intelligence",
+   "label": "Associated with blacklisted domains",
+   "weight": 7,
+   "enabled": true,
+   "family": "neighbours"
+  },
+  {
+   "id": "i_malicious",
+   "group": "intelligence",
+   "label": "Shares nameserver, certificate or redirect with known malicious infrastructure",
+   "weight": 7,
+   "enabled": true,
+   "family": "neighbours"
+  },
+  {
+   "id": "i_similar",
+   "group": "intelligence",
+   "label": "Name is similar to a known fraudulent website",
+   "weight": 7,
+   "enabled": true,
+   "family": "identity"
+  },
+  {
+   "id": "i_payment",
+   "group": "intelligence",
+   "label": "Payment identifier already used elsewhere",
+   "weight": 8,
+   "enabled": true,
+   "family": "many"
+  }
+ ],
+ "website_types": [
+  {
+   "id": "phishing",
+   "label": "Phishing website",
+   "signals": [
+    {
+     "flag": "c_login",
+     "w": 4
+    },
+    {
+     "flag": "d_lookalike",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "verify your (?:account|identity)|(?:update|complete|verify) (?:your )?kyc|kyc (?:update|verification)|account (?:will be|has been) blocked|confirm your (?:password|details)",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "phish|entered (?:my )?(?:otp|password|details)|link (?:in|by|through) (?:sms|message)|kyc|account (?:is |was |will be )?blocked",
+     "w": 1
+    },
+    {
+     "in": "page",
+     "re": "verify (?:your |my )?(?:e-?mail|mobile|identity|account|card|details)|(?:account|card|access|service) (?:has been |is |was )?(?:temporarily )?(?:suspended|locked|restricted|limited|deactivated)|unusual (?:sign[- ]?in|activity)|session (?:has )?expired|re-?activate your|enter (?:the |your )?(?:otp|cvv|atm pin|upi pin|mpin|password)|confirm (?:your )?(?:identity|account|card|billing)|update (?:your )?(?:pan|aadhaar|billing|payment) |ஓடிபி|கடவுச்சொல்|ओटीपी|पासवर्ड|केवाईसी अपडेट",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "(?:shared|gave|typed|told) (?:him |her |them |the |my )*(?:otp|password|pin|cvv|card details)|clicked (?:on )?(?:the |a |that )?link|suspicious link|unknown link|லிங்க்.{0,20}கிளிக்|ஓடிபி|लिंक पर क्लिक|ओटीपी",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 66C of the Information Technology Act, 2000 (identity theft)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)",
+    "Section 319(2) of the Bharatiya Nyaya Sanhita, 2023 (cheating by personation)"
+   ],
+   "justification": "The website imitates a trusted organisation and asks visitors to enter login or identity details, which can then be misused.",
+   "fraud": "credential"
+  },
+  {
+   "id": "fake",
+   "label": "Fake website",
+   "signals": [
+    {
+     "in": "complaint",
+     "re": "fake (?:web ?)?site",
+     "w": 2
+    },
+    {
+     "flag": "c_brand",
+     "w": 2
+    },
+    {
+     "flag": "c_claims",
+     "w": 2
+    }
+   ],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website presents itself as a genuine organisation or business that it is not.",
+   "fraud": "other"
+  },
+  {
+   "id": "impersonation",
+   "label": "Impersonation website",
+   "signals": [
+    {
+     "flag": "c_fake_identity",
+     "w": 2
+    },
+    {
+     "flag": "c_brand",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "imperson|pretend|posing as|claimed to be",
+     "w": 1
+    },
+    {
+     "in": "page",
+     "re": "official (?:partner|representative|website) of|authori[sz]ed (?:dealer|partner|distributor|franchise)|(?:dealership|franchise) (?:application|enquiry|form|registration)|on behalf of|apply for (?:dealership|franchise|distributorship)|head office notice",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "dealership|franchise|distributorship|same (?:name|logo) (?:as|of)|using (?:the |our )?(?:name|logo)|duplicate (?:web ?)?site|copied (?:our|the) (?:web ?)?site|ஆள்மாறாட்டம்|फर्जी (?:डीलरशिप|कंपनी)",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 319(2) of the Bharatiya Nyaya Sanhita, 2023 (cheating by personation)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website uses the name or branding of another organisation without any visible connection to it.",
+   "fraud": "impersonation"
+  },
+  {
+   "id": "fake_gov",
+   "label": "Fake government website",
+   "signals": [
+    {
+     "sector": "government",
+     "w": 4
+    },
+    {
+     "in": "page",
+     "re": "government of india|ministry of|income tax|digital arrest|customs|e-?challan|subsidy|yojana|aadhaar|passport seva",
+     "w": 1
+    },
+    {
+     "in": "complaint",
+     "re": "income tax|customs|police|cbi|government|challan|yojana",
+     "w": 1
+    },
+    {
+     "in": "page",
+     "re": "govt\\.? of|central government|state government|e-?filing|tax refund|refund (?:of )?tax|traffic (?:fine|challan)|pending challan|vahan|parivahan|pm[- ]?kisan|\\bration card|e-?shram|ayushman|pan card|voter id|driving licen[cs]e|arrest warrant|court summons|enforcement directorate|central bureau|narcotics|subsid(?:y|ies)|scholarship portal|epfo|provident fund|digital india|அரசு|வருமான வரி|भारत सरकार|आयकर|सरकारी योजना|चालान",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "digital arrest|e-?challan|\\brto\\b|pm kisan|subsidy|epfo|pension|aadhaar cent|passport|narcotics|\\bed officer|\\btrai\\b|customs|அரசு|போலீஸ்|सरकारी|पुलिस|सीबीआई",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 319(2) of the Bharatiya Nyaya Sanhita, 2023 (cheating by personation)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)",
+    "Section 336(3) of the Bharatiya Nyaya Sanhita, 2023 (forgery for the purpose of cheating)"
+   ],
+   "justification": "The website presents itself as a government service although its domain is not a government domain.",
+   "fraud": "impersonation"
+  },
+  {
+   "id": "fake_bank",
+   "label": "Fake banking/financial website",
+   "signals": [
+    {
+     "sector": "bank",
+     "w": 4
+    },
+    {
+     "in": "page",
+     "re": "net ?banking|customer id|account (?:will be|has been) (?:blocked|suspended)|kyc|debit card",
+     "w": 1
+    },
+    {
+     "in": "complaint",
+     "re": "bank|kyc|account blocked",
+     "w": 1
+    },
+    {
+     "in": "page",
+     "re": "internet banking|net-?banking|mobile banking|reward points?|credit card (?:limit|reward|activation|application)|debit card (?:block|expiry)|cif (?:no|number)|branch code|fixed deposit|\\bmpin\\b|yono|bank account (?:verification|update)|open (?:a |an )?(?:savings |zero balance )?account|ifsc|வங்கி|बैंक खाता|नेट बैंकिंग",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "reward points?|credit card (?:limit|bill|block)|net ?banking|mpin|debit card|pan (?:update|link)|account (?:is |was |will be )?(?:blocked|closed|frozen)|வங்கி கணக்கு|बैंक खाता|खाता बंद",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 66C of the Information Technology Act, 2000 (identity theft)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)",
+    "Section 319(2) of the Bharatiya Nyaya Sanhita, 2023 (cheating by personation)"
+   ],
+   "justification": "The website presents itself as a bank or financial institution and seeks banking or KYC details from visitors.",
+   "fraud": "kyc"
+  },
+  {
+   "id": "fake_invest",
+   "label": "Fake investment/trading website",
+   "signals": [
+    {
+     "in": "page",
+     "re": "guaranteed (?:returns?|profits?)|daily (?:returns?|profit)|trading|invest(?:ment|or)?s?\\b|ipo|stock tips",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "invest|trading|returns|profit|withdraw",
+     "w": 2
+    },
+    {
+     "in": "url",
+     "re": "trade|invest|fx|capital|stock|wealth",
+     "w": 1
+    },
+    {
+     "flag": "c_offers",
+     "w": 2
+    },
+    {
+     "sector": "investment",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "demat|sebi[- ]?(?:registered|approved)|institutional account|block (?:deal|trade)s?|upper circuit|multibagger|(?:trading|investment) (?:plan|platform|account|signal)|(?:minimum|min\\.?) (?:deposit|investment)|(?:double|triple) your (?:money|investment)|referral (?:bonus|commission)|copy trading|forex|roi\\b|portfolio manager|mutual fund|முதலீடு|लाभ|निवेश",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "whatsapp group.{0,60}(?:stock|trad|invest|share)|demat|\\bipo\\b|stock market|share market|(?:pay|paid) (?:the )?tax to withdraw|unable to withdraw|முதலீடு|निवेश|ट्रेडिंग",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website solicits deposits by promising returns that are unrealistic, and complainants report loss of money.",
+   "fraud": "investment"
+  },
+  {
+   "id": "fake_loan",
+   "label": "Fake loan website",
+   "signals": [
+    {
+     "in": "page",
+     "re": "instant loan|loan (?:approved|sanction)|low interest|processing fee",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "\\bloan",
+     "w": 2
+    },
+    {
+     "in": "url",
+     "re": "loan|credit|lend",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "(?:personal|business|home|instant|quick|online|gold|mudra) loans?|loan (?:amount|tenure|calculator|disburs|offer|without)|no (?:cibil|documents?|guarantor)|\\bcibil\\b|\\bemi\\b|apply for (?:a )?loan|get (?:money|cash) in \\d+ min|repayment|disburse(?:d|ment)|insurance (?:fee|charge) for (?:the )?loan|கடன்|लोन|ऋण",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "loan app|processing (?:fee|charge)|recovery agent|repay|\\bemi\\b|harass.{0,30}loan|கடன்|लोन",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website offers loans and demands fees in advance without any visible authorisation.",
+   "fraud": "loan"
+  },
+  {
+   "id": "fake_job",
+   "label": "Fake job/recruitment website",
+   "signals": [
+    {
+     "in": "page",
+     "re": "part[- ]time job|work from home|earn .{0,20}per (?:day|task)|registration fee|vacanc|recruit",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "\\bjob|task|recruit|work from home|telegram task",
+     "w": 2
+    },
+    {
+     "in": "url",
+     "re": "job|career|recruit|hiring|task",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "job (?:offer|opening|vacanc|application|alert)|apply (?:now|online) for (?:the )?(?:job|post|position)|data entry|typing (?:job|work)|joining (?:letter|fee)|offer letter|security deposit|(?:no|without) experience|walk-?in interview|daily (?:payment|salary|income|commission)|(?:like|subscribe|rate|review) .{0,30}(?:earn|paid|commission)|task (?:hall|cent(?:er|re)|commission|bonus)|optimi[sz]ation task|resume|airport (?:job|recruit)|abroad|visa (?:job|processing)|வேலை|नौकरी|भर्ती",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "part[- ]?time|prepaid task|google (?:review|rating)|youtube.{0,20}(?:like|subscribe)|offer letter|joining|interview|visa (?:job|process|fee)|abroad|வேலை|नौकरी|पार्ट टाइम",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website offers work or tasks and demands payment from applicants.",
+   "fraud": "job"
+  },
+  {
+   "id": "fake_shop",
+   "label": "Fake e-commerce/shopping website",
+   "signals": [
+    {
+     "in": "page",
+     "re": "add to cart|buy now|\\b[6-9]\\d% off|flash sale|cash on delivery|free shipping",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "order(?:ed)?|deliver|shopping|product|purchase",
+     "w": 2
+    },
+    {
+     "in": "url",
+     "re": "shop|store|sale|deal|mart",
+     "w": 1
+    },
+    {
+     "sector": "shopping",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "add to (?:bag|basket|wishlist)|shopping (?:cart|bag)|check ?out|clearance|(?:limited|end of season) (?:stock|sale|offer)|(?:free|fast|worldwide) (?:delivery|shipping|returns)|(?:cod|cash on delivery) available|out of stock|sold out|size (?:chart|guide)|new arrivals|best ?sellers?|(?:sale|regular) price|wholesale|(?:diwali|festive|big billion|great indian).{0,20}(?:sale|offer)|தள்ளுபடி|ஆர்டர்|छूट|ऑर्डर",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "online shop|instagram (?:page|shop|store)|parcel (?:was )?not|received (?:a )?(?:wrong|damaged|empty|fake)|cash on delivery|refund.{0,20}order|(?:saree|shoe|mobile|laptop|watch|dress).{0,30}(?:order|paid|bought)|ஆர்டர்|ऑर्डर|सामान",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website offers goods for sale and complainants report payment without delivery.",
+   "fraud": "shopping"
+  },
+  {
+   "id": "fake_support",
+   "label": "Fake customer-care/support website",
+   "signals": [
+    {
+     "in": "page",
+     "re": "customer (?:care|support)|helpline|toll[- ]?free|24x7|refund (?:help|support)",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "customer care|helpline|refund|google(?:d)? .{0,20}number",
+     "w": 2
+    },
+    {
+     "in": "url",
+     "re": "care|support|help|refund",
+     "w": 1
+    },
+    {
+     "flag": "c_support",
+     "w": 1
+    },
+    {
+     "flag": "c_malware",
+     "w": 1
+    },
+    {
+     "in": "page",
+     "re": "call (?:us )?(?:now|immediately|toll)|technical support|tech support|microsoft (?:support|security|windows)|windows defender|your (?:computer|pc|device) (?:is|has been) (?:infected|blocked|locked)|virus (?:detected|alert|found)|customer (?:service|help) number|complaint number|service (?:cent(?:er|re)|engineer)|contact (?:number|support)|(?:1800|1860)[- ]?\\d{3}|remote (?:access|assistance)|வாடிக்கையாளர் சேவை|कस्टमर केयर|ग्राहक सेवा",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "custom(?:er)? ?care|toll ?free|service cent(?:er|re)|searched (?:on |in )?google|google search|help ?line|anydesk|quick ?support|வாடிக்கையாளர் சேவை|कस्टमर केयर|हेल्पलाइन",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 319(2) of the Bharatiya Nyaya Sanhita, 2023 (cheating by personation)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)",
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)"
+   ],
+   "justification": "The website publishes contact numbers as the customer care of an organisation it does not belong to.",
+   "fraud": "support"
+  },
+  {
+   "id": "fake_service",
+   "label": "Fake service-provider website",
+   "signals": [
+    {
+     "in": "page",
+     "re": "book(?:ing)? now|electricity bill|gas connection|courier|parcel|hotel|travel|ticket",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "courier|parcel|electricity|hotel|booking|ticket",
+     "w": 2
+    },
+    {
+     "sector": "service",
+     "w": 3
+    },
+    {
+     "in": "page",
+     "re": "track (?:your )?(?:parcel|shipment|order|package)|re-?schedule (?:your )?delivery|delivery (?:failed|attempt|fee)|(?:book|reserve) (?:your )?(?:room|hotel|tickets?|cab|flight|darshan)|room (?:booking|tariff)|check-?in date|packers (?:and|&) movers|(?:bus|train|flight|air|helicopter) (?:ticket|booking)|tour packages?|pilgrim|darshan|disconnect(?:ed|ion) .{0,30}(?:power|electric)|(?:power|electricity) .{0,30}disconnect|lpg|matrimon|மின்சார|கூரியர்|बिजली बिल|कूरियर|होटल बुकिंग",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "packers|movers|hotel|\\bresorts?\\b|room booking|darshan|helicopter|flight|cab booking|electricity (?:bill|board)|lpg|gas agency|matrimon|மின்சார|கூரியர்|बिजली|कूरियर|होटल",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website offers services in the name of a provider and collects payments for services not provided.",
+   "fraud": "shopping"
+  },
+  {
+   "id": "fake_social",
+   "label": "Fake social-media/login page",
+   "signals": [
+    {
+     "sector": "social",
+     "w": 4
+    },
+    {
+     "in": "page",
+     "re": "log ?in (?:with|to) (?:facebook|instagram|telegram|whatsapp)|blue (?:tick|badge)",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "(?:instagram|facebook|telegram|whatsapp|snapchat|twitter|tiktok|linkedin) (?:login|log in|account|followers|verification|web)|free (?:followers|likes)|get (?:verified|followers)|copyright (?:violation|infringement).{0,40}(?:account|page)|forgot(?:ten)? (?:password|account)\\?|create new account|log into|see (?:photos|who viewed)|secret (?:chat|crush)|scan .{0,30}qr code .{0,30}whatsapp|vote for (?:me|my)",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "(?:instagram|facebook|whatsapp|telegram|snapchat) .{0,30}(?:hack|log|lost|access|taken)|(?:hack|lost access).{0,30}(?:instagram|facebook|whatsapp|telegram|snapchat)|vote link|followers|हैक",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 66C of the Information Technology Act, 2000 (identity theft)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The page imitates the login of a social media service and collects account credentials.",
+   "fraud": "credential"
+  },
+  {
+   "id": "malware",
+   "label": "Malware/malicious download website",
+   "signals": [
+    {
+     "flag": "c_malware",
+     "w": 4
+    },
+    {
+     "in": "page",
+     "re": "\\.apk\\b|install (?:the |our )?app|anydesk|teamviewer|allow unknown sources",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "\\.apk|install|remote|screen shar",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "download (?:the |our |latest )?(?:apk|app|update|player|codec)|apk (?:download|file|version)|install (?:the |this |our )?(?:plugin|extension|update|certificate|application)|update (?:your )?(?:browser|chrome|flash|player)|enable (?:unknown sources|accessibility|installation)|crack(?:ed)? (?:version|software)|keygen|mod apk|rustdesk|ultraviewer|quick ?support|செயலியை பதிவிறக்க|ऐप डाउनलोड",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "apk (?:file|app)|downloaded (?:an? |the )?app|mirror(?:ing)?|phone (?:was |got )?hacked|sms forward|virus|rustdesk|ஏபிகே|एपीके",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 66 read with Section 43 of the Information Technology Act, 2000 (computer related offences)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website distributes an application file or remote-access tool outside official stores, exposing devices to unauthorised access.",
+   "fraud": "malware"
+  },
+  {
+   "id": "landing",
+   "label": "Scam/fraud landing page",
+   "signals": [
+    {
+     "in": "page",
+     "re": "you(?:'ve| have)? won\\b(?!['’]t)|claim (?:your )?(?:prize|reward|gift|cashback)|lucky draw|lottery|spin the wheel",
+     "w": 3
+    },
+    {
+     "in": "complaint",
+     "re": "lottery|prize|lucky draw|gift",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "(?:lucky|mega|bumper) (?:winner|draw|prize)|you are (?:the |a )?(?:lucky )?(?:winner|selected)|congratulations|(?:free|win) (?:an? )?(?:iphone|gift card|recharge|voucher|laptop|car)|complete (?:the |a |this )?(?:short )?survey|share (?:this |it )?(?:with|to) \\d+ (?:friends|groups)|scratch card|only \\d+ (?:left|remaining|spots)|\\bkbc\\b|gift (?:card|voucher)|பரிசு|வாழ்த்துக்கள்|इनाम|लॉटरी|बधाई",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "\\bkbc\\b|survey|scratch card|won (?:a |an |the )?(?:car|prize|lottery)|voucher|free recharge|பரிசு|लॉटरी|इनाम",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The page announces prizes or rewards in order to obtain fees or personal details.",
+   "fraud": "lottery"
+  },
+  {
+   "id": "gambling",
+   "label": "Gambling/betting-related website",
+   "signals": [
+    {
+     "in": "page",
+     "re": "\\bbet(?:ting|s)?\\b|casino|satta|matka|rummy|teen ?patti|jackpot|\\bodds\\b|roulette|slots",
+     "w": 3
+    },
+    {
+     "in": "complaint",
+     "re": "betting|casino|gambl|satta|game app",
+     "w": 2
+    },
+    {
+     "in": "url",
+     "re": "bet|casino|satta|rummy|win\\d|777",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "bet(?:ting)? (?:id|exchange|site|slip|app)|sports ?book|live (?:casino|dealer)|aviator|andar bahar|dragon tiger|baccarat|blackjack|\\bpoker\\b|colou?r (?:prediction|trading)|wingo|(?:welcome|deposit|joining|first deposit) bonus|free (?:spins|bet)|cricket (?:id|bet|exchange)|place (?:a |your )?bet|\\bwagers?\\b|lottery (?:result|ticket)|spin (?:and|&|to) win|சூதாட்ட|ரம்மி|लॉटरी|सट्टा|जुआ|तीन पत्ती",
+     "w": 3
+    },
+    {
+     "in": "complaint",
+     "re": "colou?r (?:prediction|trading)|aviator|cricket id|rummy|teen ?patti|\\bbet\\b|lottery|online game|ரம்மி|சூதாட்ட|सट्टा",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Sections 5 and 6 of the Promotion and Regulation of Online Gaming Act, 2025 (offering and advertising online money games)"
+   ],
+   "justification": "The website offers online games played for money or other stakes.",
+   "fraud": "gambling"
+  },
+  {
+   "id": "illegal",
+   "label": "Illegal content website",
+   "signals": [
+    {
+     "in": "page",
+     "re": "escort service|leaked (?:video|mms)|adult videos?|xxx|buy (?:drugs|weed|fake (?:notes|currency|passport))",
+     "w": 3
+    },
+    {
+     "in": "complaint",
+     "re": "obscene|nude|morphed|leaked",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "(?:call|cam) girls?|sex (?:chat|video)|nude|porn|child(?:ren)? (?:porn|video)|(?:buy|sell|order) (?:cocaine|mdma|lsd|heroin|ganja|marijuana|firearms?|guns?)|counterfeit|fake (?:degree|certificate|licen[cs]e|id)|hack(?:er)? (?:for hire|services?)|carding|cvv (?:shop|dump)|stolen (?:data|cards)",
+     "w": 3
+    },
+    {
+     "in": "complaint",
+     "re": "porn|escort|sextort|nude (?:video )?call|blackmail|drugs|ஆபாச|अश्लील|ब्लैकमेल",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 67 of the Information Technology Act, 2000 (publishing or transmitting obscene material in electronic form)"
+   ],
+   "justification": "The website publishes material whose publication is prohibited. The reviewing officer must confirm the exact provision.",
+   "fraud": "illegal"
+  },
+  {
+   "id": "fraud_payment",
+   "label": "Fraudulent payment website",
+   "signals": [
+    {
+     "flag": "p_qr",
+     "w": 1
+    },
+    {
+     "flag": "p_personal",
+     "w": 1
+    },
+    {
+     "flag": "p_embedded",
+     "w": 1
+    },
+    {
+     "flag": "p_link",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "scan (?:and|to|or) pay|pay (?:to|using) (?:upi|qr)|payment (?:pending|link)|upload (?:payment )?screenshot",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "scan(?:ned)? (?:the )?qr|payment link|collect request",
+     "w": 2
+    },
+    {
+     "in": "url",
+     "re": "pay|upi|collect",
+     "w": 1
+    },
+    {
+     "in": "page",
+     "re": "upi (?:id|qr|payment|autopay)|(?:enter|submit|provide) (?:the |your )?(?:utr|transaction id|reference number)|send (?:the |your )?(?:payment|money|amount) (?:to|on)|(?:bank|account) (?:details|transfer) (?:for|to)|pay (?:rs|₹|inr)|payment (?:failed|request|gateway|proof|receipt)|complete (?:the |your )?payment|qr code|accept (?:the )?(?:payment|request)|receive (?:money|payment|cashback)|பணம் செலுத்த|भुगतान",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "collect request|upi (?:mandate|autopay)|qr code|scan .{0,20}(?:code|qr)|to receive (?:the )?(?:money|payment|amount)|olx|க்யூஆர்|क्यूआर|स्कैन",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website collects payments into accounts that do not match the business it claims to be.",
+   "fraud": "upi"
+  },
+  {
+   "id": "crypto",
+   "label": "Cryptocurrency/virtual-asset scam website",
+   "signals": [
+    {
+     "in": "page",
+     "re": "\\busdt\\b|bitcoin|\\bbtc\\b|crypto(?!g|log|zo|nym|sys|spor|bio)|trc-?20|(?:cloud|coin|bitcoin|crypto) ?mining|mining (?:rig|pool|reward|profit)|staking|airdrop|wallet address",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "crypto(?!g|log|zo|nym|sys|spor|bio)|usdt|bitcoin|binance",
+     "w": 2
+    },
+    {
+     "in": "url",
+     "re": "coin|crypto(?!g|log|zo|nym|sys|spor|bio)|btc|usdt|token",
+     "w": 2
+    },
+    {
+     "flag": "p_crypto",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "blockchain|ethereum|\\beth\\b|\\bbnb\\b|dogecoin|token (?:sale|price)|(?:connect|import|restore|validate) (?:your )?wallet|seed phrase|recovery phrase|private key|metamask|trust ?wallet|\\bdefi\\b|\\bnft\\b|liquidity|smart contract|hash ?rate|cloud mining|web3|presale|\\bico\\b|கிரிப்டோ|क्रिप्टो|बिटकॉइन",
+     "w": 1.5
+    },
+    {
+     "in": "complaint",
+     "re": "trust ?wallet|metamask|coin(?:s|dcx| ?switch)|wazirx|mining|token|wallet address|virtual (?:asset|currency)|கிரிப்டோ|क्रिप्टो",
+     "w": 1.5
+    }
+   ],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website solicits transfers of virtual assets by promising returns, and complainants report loss.",
+   "fraud": "crypto"
+  },
+  {
+   "id": "other",
+   "label": "Other cyber-fraud website",
+   "signals": [],
+   "legal": [
+    "Section 318(4) of the Bharatiya Nyaya Sanhita, 2023 (cheating and dishonestly inducing delivery of property)",
+    "Section 66D of the Information Technology Act, 2000 (cheating by personation by using computer resource)"
+   ],
+   "justification": "The website has been used to deceive complainants. The reviewing officer must describe the unlawful act.",
+   "fraud": "other"
+  },
+  {
+   "id": "undetermined",
+   "label": "Suspicious website – category undetermined",
+   "signals": [],
+   "legal": [],
+   "justification": "",
+   "fraud": "other"
+  },
+  {
+   "id": "benign",
+   "label": "Benign/legitimate website",
+   "signals": [],
+   "legal": [],
+   "justification": "",
+   "fraud": null
+  }
+ ],
+ "fraud_types": [
+  {
+   "id": "upi",
+   "label": "UPI/payment fraud",
+   "signals": [
+    {
+     "in": "complaint",
+     "re": "\\bupi\\b|collect request|scan(?:ned)? (?:the )?qr|gpay|phonepe|paytm",
+     "w": 2
+    },
+    {
+     "in": "page",
+     "re": "scan (?:and|to|or) pay|upload (?:payment )?screenshot",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "kyc",
+   "label": "KYC/bank account fraud",
+   "signals": [
+    {
+     "in": "any",
+     "re": "\\bkyc\\b",
+     "w": 3
+    },
+    {
+     "in": "complaint",
+     "re": "account (?:blocked|suspended)|debit card|bank",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "investment",
+   "label": "Investment/trading fraud",
+   "signals": [
+    {
+     "in": "any",
+     "re": "trading|guaranteed returns|invest",
+     "w": 3
+    },
+    {
+     "in": "complaint",
+     "re": "withdraw|profit",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "loan",
+   "label": "Loan fraud",
+   "signals": [
+    {
+     "in": "any",
+     "re": "\\bloans?\\b",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "label": "Job/task fraud",
+   "signals": [
+    {
+     "in": "any",
+     "re": "part[- ]time job|work from home|\\btasks?\\b|recruit",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "label": "Online shopping fraud",
+   "signals": [
+    {
+     "in": "complaint",
+     "re": "order(?:ed)?|deliver|product",
+     "w": 3
+    },
+    {
+     "in": "page",
+     "re": "add to cart|buy now|% off",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "support",
+   "label": "Customer-care fraud",
+   "signals": [
+    {
+     "in": "any",
+     "re": "customer care|helpline",
+     "w": 2
+    },
+    {
+     "in": "complaint",
+     "re": "refund",
+     "w": 2
+    }
+   ]
+  },
+  {
+   "id": "impersonation",
+   "label": "Impersonation of an authority",
+   "signals": [
+    {
+     "in": "complaint",
+     "re": "customs|cbi|police|income tax|digital arrest|parcel",
+     "w": 3
+    },
+    {
+     "in": "page",
+     "re": "digital arrest|legal action|arrest warrant",
+     "w": 2
+    }
+   ]
+  },
+  {
+   "id": "credential",
+   "label": "Credential theft/phishing",
+   "signals": [
+    {
+     "flag": "c_login",
+     "w": 3
+    },
+    {
+     "in": "complaint",
+     "re": "password|otp|login",
+     "w": 2
+    }
+   ]
+  },
+  {
+   "id": "crypto",
+   "label": "Cryptocurrency fraud",
+   "signals": [
+    {
+     "in": "any",
+     "re": "crypto(?!g|log|zo|nym|sys|spor|bio)|usdt|bitcoin",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "id": "gambling",
+   "label": "Online gambling/betting",
+   "signals": [
+    {
+     "in": "any",
+     "re": "betting|casino|satta|rummy|\\bbet\\b",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "id": "malware",
+   "label": "Malware/remote-access fraud",
+   "signals": [
+    {
+     "in": "any",
+     "re": "\\.apk\\b|anydesk|teamviewer",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "id": "lottery",
+   "label": "Lottery/prize fraud",
+   "signals": [
+    {
+     "in": "any",
+     "re": "lottery|lucky draw|you(?:'ve| have)? won\\b(?!['’]t)|prize",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "id": "illegal",
+   "label": "Illegal or obscene content",
+   "signals": [
+    {
+     "in": "any",
+     "re": "obscene|nude|morphed",
+     "w": 3
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "label": "Other cyber fraud",
+   "signals": []
+  }
+ ],
+ "brands": [
+  {
+   "name": "State Bank of India",
+   "sector": "bank",
+   "domains": [
+    "sbi.co.in",
+    "sbi.bank.in",
+    "onlinesbi.sbi",
+    "bank.sbi"
+   ],
+   "match": "\\bsbi\\b|state bank of india|\\byono\\b"
+  },
+  {
+   "name": "HDFC Bank",
+   "sector": "bank",
+   "domains": [
+    "hdfcbank.com",
+    "hdfc.bank.in"
+   ],
+   "match": "\\bhdfc\\b"
+  },
+  {
+   "name": "ICICI Bank",
+   "sector": "bank",
+   "domains": [
+    "icicibank.com",
+    "icici.bank.in"
+   ],
+   "match": "\\bicici\\b"
+  },
+  {
+   "name": "Axis Bank",
+   "sector": "bank",
+   "domains": [
+    "axisbank.com",
+    "axis.bank.in"
+   ],
+   "match": "\\baxis bank\\b"
+  },
+  {
+   "name": "Punjab National Bank",
+   "sector": "bank",
+   "domains": [
+    "pnbindia.in",
+    "pnb.bank.in"
+   ],
+   "match": "\\bpnb\\b|punjab national bank"
+  },
+  {
+   "name": "Reserve Bank of India",
+   "sector": "government",
+   "domains": [
+    "rbi.org.in"
+   ],
+   "match": "reserve bank of india|\\brbi\\b"
+  },
+  {
+   "name": "Income Tax Department",
+   "sector": "government",
+   "domains": [
+    "incometax.gov.in",
+    "incometaxindia.gov.in"
+   ],
+   "match": "income tax department|income ?tax"
+  },
+  {
+   "name": "UIDAI",
+   "sector": "government",
+   "domains": [
+    "uidai.gov.in"
+   ],
+   "match": "\\buidai\\b"
+  },
+  {
+   "name": "National Cyber Crime Reporting Portal",
+   "sector": "government",
+   "domains": [
+    "cybercrime.gov.in"
+   ],
+   "match": "cyber ?crime (?:reporting )?portal|\\bi4c\\b"
+  },
+  {
+   "name": "India Post",
+   "sector": "service",
+   "domains": [
+    "indiapost.gov.in"
+   ],
+   "match": "\\bindia ?post\\b"
+  },
+  {
+   "name": "TRAI",
+   "sector": "government",
+   "domains": [
+    "trai.gov.in"
+   ],
+   "match": "\\btrai\\b"
+  },
+  {
+   "name": "CBI",
+   "sector": "government",
+   "domains": [
+    "cbi.gov.in"
+   ],
+   "match": "\\bcbi\\b"
+  },
+  {
+   "name": "Customs",
+   "sector": "government",
+   "domains": [
+    "cbic.gov.in",
+    "icegate.gov.in"
+   ],
+   "match": "customs department|mumbai customs"
+  },
+  {
+   "name": "Paytm",
+   "sector": "service",
+   "domains": [
+    "paytm.com",
+    "paytm.in"
+   ],
+   "match": "\\bpaytm\\b"
+  },
+  {
+   "name": "PhonePe",
+   "sector": "service",
+   "domains": [
+    "phonepe.com"
+   ],
+   "match": "\\bphonepe\\b"
+  },
+  {
+   "name": "Google Pay",
+   "sector": "service",
+   "domains": [
+    "pay.google.com"
+   ],
+   "match": "google ?pay|\\bgpay\\b"
+  },
+  {
+   "name": "Google",
+   "sector": "service",
+   "domains": ["google.com"],
+   "match": "\\bgoogle\\b"
+  },
+  {
+   "name": "YouTube",
+   "sector": "service",
+   "domains": ["youtube.com"],
+   "match": "\\byoutube\\b"
+  },
+  {
+   "name": "Microsoft",
+   "sector": "service",
+   "domains": ["microsoft.com", "microsoftonline.com", "live.com", "outlook.com", "office.com"],
+   "match": "\\bmicrosoft\\b|\\boutlook\\b|\\boffice 365\\b"
+  },
+  {
+   "name": "Apple",
+   "sector": "service",
+   "domains": ["apple.com", "icloud.com"],
+   "match": "\\bapple account\\b|\\bapple id\\b|\\bicloud\\b"
+  },
+  {
+   "name": "GitHub",
+   "sector": "service",
+   "domains": ["github.com"],
+   "match": "\\bgithub\\b"
+  },
+  {
+   "name": "PayPal",
+   "sector": "payment",
+   "domains": ["paypal.com"],
+   "match": "\\bpaypal\\b"
+  },
+  {
+   "name": "LinkedIn",
+   "sector": "social",
+   "domains": ["linkedin.com"],
+   "match": "\\blinked ?in\\b"
+  },
+  {
+   "name": "Discord",
+   "sector": "social",
+   "domains": ["discord.com"],
+   "match": "\\bdiscord\\b"
+  },
+  {
+   "name": "Adobe",
+   "sector": "service",
+   "domains": ["adobe.com"],
+   "match": "\\badobe\\b|creative cloud"
+  },
+  {
+   "name": "Yahoo",
+   "sector": "service",
+   "domains": ["yahoo.com"],
+   "match": "\\byahoo\\b"
+  },
+  {
+   "name": "Amazon",
+   "sector": "shopping",
+   "domains": [
+    "amazon.in",
+    "amazon.com"
+   ],
+   "match": "\\bamazon\\b"
+  },
+  {
+   "name": "Flipkart",
+   "sector": "shopping",
+   "domains": [
+    "flipkart.com"
+   ],
+   "match": "\\bflipkart\\b"
+  },
+  {
+   "name": "Meesho",
+   "sector": "shopping",
+   "domains": [
+    "meesho.com"
+   ],
+   "match": "\\bmeesho\\b"
+  },
+  {
+   "name": "Zerodha",
+   "sector": "investment",
+   "domains": [
+    "zerodha.com"
+   ],
+   "match": "\\bzerodha\\b"
+  },
+  {
+   "name": "Groww",
+   "sector": "investment",
+   "domains": [
+    "groww.in"
+   ],
+   "match": "\\bgroww\\b"
+  },
+  {
+   "name": "LIC",
+   "sector": "service",
+   "domains": [
+    "licindia.in"
+   ],
+   "match": "\\blic of india\\b|life insurance corporation"
+  },
+  {
+   "name": "IRCTC",
+   "sector": "service",
+   "domains": [
+    "irctc.co.in"
+   ],
+   "match": "\\birctc\\b"
+  },
+  {
+   "name": "FedEx",
+   "sector": "service",
+   "domains": [
+    "fedex.com"
+   ],
+   "match": "\\bfedex\\b"
+  },
+  {
+   "name": "Facebook",
+   "sector": "social",
+   "domains": [
+    "facebook.com",
+    "fb.com"
+   ],
+   "match": "log ?in (?:with|to) facebook"
+  },
+  {
+   "name": "Twitter/X",
+   "sector": "social",
+   "domains": [
+    "twitter.com",
+    "x.com"
+   ],
+   "aliases": ["Twitter", "X"],
+   "match": "\\btwitter\\b"
+  },
+  {
+   "name": "Instagram",
+   "sector": "social",
+   "domains": [
+    "instagram.com"
+   ],
+   "match": "log ?in (?:with|to) instagram"
+  },
+  {
+   "name": "WhatsApp",
+   "sector": "social",
+   "domains": [
+    "whatsapp.com",
+    "wa.me"
+   ],
+   "match": "whatsapp login"
+  },
+  {
+   "name": "Telegram",
+   "sector": "social",
+   "domains": [
+    "telegram.org",
+    "t.me"
+   ],
+   "match": "telegram login"
+  },
+  {
+   "name": "Booking.com",
+   "sector": "service",
+   "domains": [
+    "booking.com"
+   ],
+   "match": "\\bbooking\\.com\\b"
+  },
+  {
+   "name": "MakeMyTrip",
+   "sector": "service",
+   "domains": [
+    "makemytrip.com"
+   ],
+   "match": "\\bmake ?my ?trip\\b"
+  },
+  {
+   "name": "Goibibo",
+   "sector": "service",
+   "domains": [
+    "goibibo.com"
+   ],
+   "match": "\\bgoibibo\\b"
+  },
+  {
+   "name": "Agoda",
+   "sector": "service",
+   "domains": [
+    "agoda.com"
+   ],
+   "match": "\\bagoda\\b"
+  },
+  {
+   "name": "Airbnb",
+   "sector": "service",
+   "domains": [
+    "airbnb.com",
+    "airbnb.co.in"
+   ],
+   "match": "\\bairbnb\\b"
+  }
+ ],
+ "payment_modes": [
+  {
+   "name": "UPI",
+   "re": "\\bupi\\b|\\bvpa\\b|google ?pay|\\bgpay\\b|phonepe|\\bbhim (?:upi|app|pay)\\b",
+   "hard_to_trace": false
+  },
+  {
+   "name": "Bank account transfer",
+   "re": "bank transfer|account (?:number|no)\\b|\\ba/c\\b|\\bifsc\\b",
+   "hard_to_trace": false
+  },
+  {
+   "name": "IMPS/NEFT/RTGS",
+   "re": "\\bimps\\b|\\bneft\\b|\\brtgs\\b",
+   "hard_to_trace": false
+  },
+  {
+   "name": "Debit/Credit Card",
+   "re": "(?:debit|credit) card|card number|\\bcvv\\b|\\bvisa (?:cards?|debit|credit)\\b|mastercard|\\brupay\\b",
+   "hard_to_trace": false
+  },
+  {
+   "name": "Net Banking",
+   "re": "net ?banking|internet banking",
+   "hard_to_trace": false
+  },
+  {
+   "name": "Wallets",
+   "re": "\\b(?:e-?|mobile |digital |online )wallets?\\b|\\bwallet (?:balance|payment|recharge|transfer)|paytm|mobikwik|amazon pay|freecharge",
+   "hard_to_trace": false
+  },
+  {
+   "name": "Cryptocurrency/virtual digital assets",
+   "re": "\\busdt\\b|\\bbtc\\b|bitcoin|ethereum|\\btrc-?20\\b|crypto(?!g|log|zo|nym|sys|spor|bio)(?:currency)?|wallet address",
+   "hard_to_trace": true
+  },
+  {
+   "name": "Gift cards/vouchers",
+   "re": "gift ?cards?|vouchers?|google play card|itunes card",
+   "hard_to_trace": true
+  },
+  {
+   "name": "International payment methods",
+   "re": "paypal|western union|moneygram|swift code|transferwise|\\bwise (?:transfer|account|payment)",
+   "hard_to_trace": false
+  },
+  {
+   "name": "Other payment mechanisms",
+   "re": "cash deposit|hawala|money order",
+   "hard_to_trace": false
+  }
+ ],
+ "gateways": [
+  {
+   "name": "Razorpay",
+   "domains": [
+    "razorpay.com",
+    "rzp.io"
+   ],
+   "authorised": true,
+   "since": "19.12.2023"
+  },
+  {
+   "name": "PayU",
+   "domains": [
+    "payu.in",
+    "payumoney.com"
+   ],
+   "authorised": true,
+   "since": "13.05.2025"
+  },
+  {
+   "name": "Cashfree",
+   "domains": [
+    "cashfree.com"
+   ],
+   "authorised": true,
+   "since": "19.12.2023"
+  },
+  {
+   "name": "CCAvenue",
+   "domains": [
+    "ccavenue.com"
+   ],
+   "authorised": true,
+   "since": "04.03.2024"
+  },
+  {
+   "name": "BillDesk",
+   "domains": [
+    "billdesk.com"
+   ],
+   "authorised": true,
+   "since": "31.05.2024"
+  },
+  {
+   "name": "Paytm",
+   "domains": [
+    "paytm.in",
+    "paytm.com"
+   ],
+   "authorised": true,
+   "since": "26.11.2025"
+  },
+  {
+   "name": "PhonePe",
+   "domains": [
+    "phonepe.com"
+   ],
+   "authorised": true,
+   "since": "19.09.2025"
+  },
+  {
+   "name": "Instamojo",
+   "domains": [
+    "instamojo.com",
+    "imjo.in"
+   ],
+   "authorised": null
+  },
+  {
+   "name": "Easebuzz",
+   "domains": [
+    "easebuzz.in"
+   ],
+   "authorised": true,
+   "since": "10.02.2025"
+  },
+  {
+   "name": "Juspay",
+   "domains": [
+    "juspay.in"
+   ],
+   "authorised": true,
+   "since": "06.02.2024"
+  },
+  {
+   "name": "Pine Labs",
+   "domains": [
+    "pinelabs.com"
+   ],
+   "authorised": true,
+   "since": "09.05.2025"
+  },
+  {
+   "name": "Worldline",
+   "domains": [
+    "worldline-solutions.com",
+    "paynimo.com"
+   ],
+   "authorised": true,
+   "since": "30.04.2024"
+  },
+  {
+   "name": "NTT DATA Payment Services (Atom)",
+   "domains": [
+    "atomtech.in"
+   ],
+   "authorised": true,
+   "since": "29.10.2025"
+  },
+  {
+   "name": "Zaakpay",
+   "domains": [
+    "zaakpay.com"
+   ],
+   "authorised": true,
+   "since": "30.04.2025"
+  },
+  {
+   "name": "Airpay",
+   "domains": [
+    "airpay.co.in"
+   ],
+   "authorised": true,
+   "since": "22.11.2024"
+  },
+  {
+   "name": "Stripe",
+   "domains": [
+    "stripe.com"
+   ],
+   "authorised": true,
+   "since": "15.01.2024"
+  },
+  {
+   "name": "PayPal",
+   "domains": [
+    "paypal.com"
+   ],
+   "authorised": null
+  },
+  {
+   "name": "Zoho Payments",
+   "domains": [
+    "payments.zoho.in"
+   ],
+   "authorised": true,
+   "since": "02.02.2024"
+  },
+  {
+   "name": "Adyen",
+   "domains": [
+    "adyen.com"
+   ],
+   "authorised": true,
+   "since": "15.07.2024"
+  }
+ ],
+ "trusted_suffixes": [
+  "gov.in",
+  "nic.in",
+  "bank.in",
+  "fin.in",
+  "ac.in",
+  "edu.in",
+  "mil.in"
+ ],
+ "trusted_domains": [
+  "google.com",
+  "youtube.com",
+  "wikipedia.org",
+  "microsoft.com",
+  "apple.com",
+  "openai.com"
+ ],
+ "skip_hosts": [
+  "wa.me",
+  "api.whatsapp.com",
+  "chat.whatsapp.com"
+ ],
+ "common_nameservers": [
+  "cloudflare.com",
+  "domaincontrol.com",
+  "awsdns",
+  "googledomains.com",
+  "registrar-servers.com",
+  "hostinger",
+  "dns-parking.com",
+  "azure-dns",
+  "nsone.net",
+  "akam.net"
+ ],
+ "cdn": [
+  {
+   "name": "Cloudflare",
+   "match": "cloudflare"
+  },
+  {
+   "name": "Akamai",
+   "match": "akamai|edgekey|edgesuite"
+  },
+  {
+   "name": "Fastly",
+   "match": "fastly"
+  },
+  {
+   "name": "Amazon CloudFront",
+   "match": "cloudfront"
+  },
+  {
+   "name": "Google",
+   "match": "\\bgoogle\\b|\\bgws\\b"
+  },
+  {
+   "name": "Vercel",
+   "match": "vercel"
+  },
+  {
+   "name": "Netlify",
+   "match": "netlify"
+  }
+ ],
+ "custom_flags_help": "A new flag needs id, group, label, weight and 'keywords': [{in: page|complaint|url|payment, re: pattern}].",
+ "notice": {
+  "heading": "DRAFT INTIMATION UNDER SECTION 79(3)(b) OF THE INFORMATION TECHNOLOGY ACT, 2000",
+  "rule": "read with Rule 3(1)(d) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, as amended by G.S.R. 775(E) dated 22.10.2025 and G.S.R. 120(E) dated 10.02.2026",
+  "office": "Cyber Crime Wing",
+  "hours": "three hours"
+ },
+ "shared_platforms": [
+  "sites.google.com",
+  "docs.google.com",
+  "forms.gle",
+  "drive.google.com",
+  "blogspot.com",
+  "github.io",
+  "netlify.app",
+  "vercel.app",
+  "pages.dev",
+  "workers.dev",
+  "web.app",
+  "firebaseapp.com",
+  "wixsite.com",
+  "weebly.com",
+  "wordpress.com",
+  "linktr.ee",
+  "bit.ly",
+  "tinyurl.com",
+  "youtube.com",
+  "x.com",
+  "twitter.com",
+  "linkedin.com", "bolt.host", "amazonaws.com", "cloudfront.net", "azurewebsites.net", "herokuapp.com", "appspot.com", "r2.dev", "onrender.com", "replit.app", "repl.co", "glitch.me", "lovable.app", "webflow.io", "framer.app", "surge.sh", "trycloudflare.com", "sslip.io", "ngrok-free.app", "duckdns.org"],
+ "scoring": {
+  "method": "evidence",
+  "scale": 45,
+  "repeat": 50
+ },
+ "gateway_list": {
+  "name": "RBI, payment aggregators with a Certificate of Authorisation",
+  "url": "https://rbi.org.in/scripts/PublicationsView.aspx?Id=12043",
+  "read": "2026-12-23"
+ }
+}

@@ -1,0 +1,8 @@
+type,value,status,category,reason,date,action,action_date,ref
+domain,lotus-trades.test,blacklisted,Investment fraud,"Same operators, earlier name",2026-10-04,,,PB-101
+domain,sbi-kyc-verify.test,blacklisted,Phishing,Copied bank login,2026-11-18,Hosting suspended,2026-11-20,PB-114
+domain,quick-loan-desk.test,reported,Loan fraud,Two reports in November,2026-11-25,,,PB-120
+domain,lucky-bet777.test,blacklisted,Betting,Online money game,2026-12-01,Blocking requested,2026-12-05,PB-131
+ip,203.0.113.66,blacklisted,Hosting of fraud pages,Eleven fraud pages since September,2026-12-02,,,PB-133
+upi,9000054321@ybl,reported,Mule account,Named in five complaints,2026-12-08,,,PB-140
+domain,chennai-books.test,whitelisted,,"Checked by the desk, genuine shop",2026-09-10,,,PB-090

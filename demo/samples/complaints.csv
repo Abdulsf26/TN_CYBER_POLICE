@@ -1,0 +1,7 @@
+complaint_id,date,victim_name,description
+CMP-1001,2026-12-02,Asha Verma,Got SMS to update KYC at http://secure-kyc-update.test/ then a man called from +91 90000 12345
+CMP-1002,2026-12-02,Rahul Nair,"Paid Rs. 499 to helpdesk.kyc@okaxis and later 48,000 was debited, UTR 634512345678"
+CMP-1003,2026-12-03,Meena Pillai,Caller said he was Inspector Arjun Mehta from Mumbai Customs and told me to stay on video
+CMP-1004,2026-12-03,Imran Shaikh,They asked me to install YONO_KYC_Helper.apk and share the code shown on screen
+CMP-1005,2026-12-04,Divya Rao,"Money went to account 50100999888777 IFSC HDFC0001234, he also gave hxxps://pay-refund[.]example/claim"
+CMP-1006,2026-12-05,Karthik S,"I do not remember the details, it happened very fast"

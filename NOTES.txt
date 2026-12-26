@@ -1,0 +1,275 @@
+NOTES: HOW TO CLASSIFY WEBSITES INTO 21 TYPES, AND HOW TO LEARN FROM THE OFFICER
+Written before building, 23 Dec 2026. Section 5 (measured results) was added after building.
+
+
+1. THE THREE FINDINGS THAT SHAPED THE DESIGN
+--------------------------------------------
+A. "Is it a scam?" is much easier than "which kind of scam?".
+   ScamWeb (Dec 2026, 25 scam types, 3,416 pages labelled by experts): the authors' system of large text and image
+   models names the right type for 63.7% of pages (macro F1 34.5%). Shops, crypto and gambling go well, rare types badly.
+   -> Two separate questions here: first harmful or not, then which type. If the type is unclear, say so.
+   https://arxiv.org/pdf/2612.01254v1
+
+B. Many weak signs that say the same thing must not count as many proofs.
+   Naive Bayes adds the log-odds of all signs and becomes far too sure when signs depend on each other.
+   -> Signs are grouped into 12 sources. Each source has a ceiling, so ten gambling words are one opinion, not ten.
+   https://arxiv.org/pdf/1910.13503 (weight of evidence)
+   https://cognica-io.github.io/bayesian-bm25/docs.html (log-odds fusion with weights per signal)
+
+C. Learning from one correction can break more than it repairs.
+   Passive-Aggressive learning changes weights as much as needed for the last example, so one wrong label does damage.
+   AROW keeps a certainty per weight: new weights move easily, proven ones hardly. In its paper AROW stays
+   best at every tested level of wrong labels.
+   -> AROW-type steps, with a cap, a floor for strong evidence, and everything can be undone.
+   https://link.springer.com/article/10.1007/s10994-013-5327-x
+
+
+2. WHAT WAS FOUND FOR EACH INPUT
+--------------------------------
+ 1 NCRP complaint narrative
+   - NCRP narratives (IndiaAI CyberGuard hackathon) are on GitHub: about 94,000 for training, 31,000 for testing.
+   - HingBERT reaches 69.9% accuracy on 10 classes, macro F1 0.35, and abstains below 0.61. Rare classes stay weak.
+     https://github.com/Yatheen28/Major_Project
+   - Hinglish has no fixed spelling (paise, paisa, pese): character n-grams help. A linear model matched or beat BERT.
+     https://github.com/raghavjangid72309-svg/scamshield-ai   https://github.com/ama896/sachet
+   - A narrative tells what happened to the victim, not what is on the page: a supporting source, never decisive.
+
+ 2 URL and domain characteristics
+   - Many published 99% results measure the data set, not phishing: genuine samples were bare start pages.
+     https://pmc.ncbi.nlm.nih.gov/articles/PMC13873416   https://github.com/DeMaio-27/phishing-url-detector
+   - Useful and robust: brand name outside the brand's own domain, topic words (loan, bet, coin), .gov.in imitation.
+   - Free hosting platforms and path length are misleading alone. -> The path is not used.
+
+ 3 Website content / 4 Keywords and NLP
+   - TF-IDF with a linear model is strong for scam text, fast, and can show which word mattered.
+     https://www.fakeshop.at/en/research/artificial-intelligence/   https://github.com/jjlim7/Web-Classification
+   - Gambling words: "slot", "togel", "maxwin" are safe; "bet" also hits "between" and "beta" -> whole words only.
+     https://arxiv.org/html/2508.19368
+   - ScamFerret's false alarms: "free shipping", high returns, hidden registrant, missing reviews also occur on genuine sites.
+     -> Sales language says which type, not that it is fraud. Missing information is never evidence.
+     https://arxiv.org/html/2502.10110v1
+
+ 5 Page structure
+   - More than 90% of phishing pages come from kits; the skeleton of the page stays when text and pictures change.
+     Tag sequences in pieces of 3 or 4, compared by overlap. Shallow levels matter most.
+     https://pmc.ncbi.nlm.nih.gov/articles/PMC9044298/
+     https://cyberask.co.uk/posts/detecting-phishing-kits-via-html-structure-similarity-analysis.html
+
+ 6 Forms and input fields
+   - PhishIntention: a brand alone is not phishing; brand + wrong domain + asking for credentials is. Far fewer false alarms.
+     https://github.com/lindsey98/PhishIntention
+   - Phishers leave out the FORM tag: look at every input field, not only inside forms.
+     https://gangw.web.illinois.edu/asiaccs19.pdf
+   - What is asked for tells the type: OTP, CVV, UPI PIN -> bank; Aadhaar + loan amount -> loan; resume -> job.
+
+ 7 Payment mechanisms
+   - 54.5% of 14,000 fraudulent shop domains belonged to 10 merchants: the payment ID is the best link between websites.
+     https://greptalks.ai/c/ndss-2025/ndss25-023/
+   - Fake loans ask a fee before the loan. https://gocredit.money/loan-app/fake-loan-app-list
+
+ 8 Domain age and intelligence
+   - 84% of maliciously registered domains were listed within a year, 57% of hacked ones were at least six years old.
+     https://www.afnic.fr/en/observatory-and-resources/expert-papers/applying-the-comar-classifier-to-35k-unique-phishing-urls/
+   - A young domain is weak alone: many honest businesses are new. An old domain can be hacked: no proof of innocence.
+
+ 9 Infrastructure correlation
+   - One common point means little, several independent ones mean a campaign.
+     https://unit42.paloaltonetworks.com/graph-neural-networks/
+   -> A connected website passes on its type only if an officer confirmed that type and the connection is not weak.
+
+10 Blacklists and threat intelligence
+   - Lists overlap very little, and each has its own errors. Not being listed means nothing.
+     https://www.darkreading.com/threat-intelligence/research-casts-doubt-on-value-of-threat-intel-feeds
+   -> A hit speaks for "harmful"; it only speaks for a type if the list names one.
+
+11 Similarity with previously classified websites / 12 Historical internal intelligence
+   - Only decisions of people are used as examples. The program must not learn from its own guesses.
+
+
+3. LEARNING FROM MISTAKES: RULES TAKEN FROM PRACTICE
+----------------------------------------------------
+ - Every correction is a label, and the cases people correct are the most useful ones.
+   http://temporalbook.icsgen-ai.org/part-5-uncertainty-online-adaptive/module-21-adaptive-systems/section-21.4.html
+ - Do not let live feedback change a model unchecked: keep it apart, versioned, reversible, reviewed.
+   https://newworld.cloud/integrating-llm-based-detectors-into-cloud-security-stacks-p
+ - Measure every rule by itself: how often was it right when a person looked?
+   https://www.exaforce.com/learning-center/threat-detection-and-response/false-positives-are-the-silent-tax-on-modern-security-operations
+ - People err too. A teacher who is right in 80% of cases still improves a model; at 50% it learns nothing.
+   https://pcsi.nl/en/news/the-search-for-synergy-between-employee-soc-analyst-and-machine-learning-technology-to-combat-targeted-phishing/
+ - Always compare with the version before, and keep a way back. https://nhimg.org/ml-model-evaluation-and-monitoring-guide
+
+
+4. THE DESIGN
+-------------
+ Signs. Each source gives signs: "word on the page: demat", "asks for OTP". A sign has points for some types, and points
+ for or against "harmful". Points are natural-log odds: +0.7 doubles the odds.
+
+ Step 1, harmful or not:   H = start + sum over sources of  trust(source) * ceiling( sum of its signs )
+                           P(harmful) = 1 / (1 + e^-H)
+ Step 2, which type:       S(type) = sum over sources of  trust(source) * ceiling( sum of its signs )
+                           P(type | harmful) = softmax( S / temperature )
+ Result:                   P(type) = P(harmful) * P(type | harmful);  P(benign) = 1 - P(harmful)
+ Undecided:                too few signs or too close a race -> "Suspicious website, category undetermined" with the runner-up.
+ Not checked:              a source without data adds nothing and is shown as "no data"; confidence is limited accordingly.
+
+ Learning. When an officer decides:
+   1. The signs of that moment are stored with the decision (a "lesson").
+   2. Wrong type: every sign that pushed towards the wrong type loses points for it, in proportion to its share of
+      the mistake (the penalty), and the officer's type gains. Step size as in AROW: large for signs never judged before,
+      small for signs often confirmed. Nothing happens if the result was right with a clear lead.
+   3. Marked benign: the signs that led to "harmful" lose points there too.
+   4. Each source keeps a score of right and wrong votes, which changes how much it counts.
+      For the type it is compared with the other sources; for "harmful" with a fixed usual value.
+      (First version: absolute for both. In the test every source shrank and more pages ended undetermined.)
+   5. Rejected and confirmed red flags change the confidence of that flag in later cases.
+   6. The words of the page are remembered. A new page that shares rare words with decided pages leans towards their
+      type. This is how words are learned that no list contains. (Added after the test showed that moving points
+      alone brought next to nothing.)
+   7. Rejected without another type: the rejected type loses points here and on similar pages. Nothing is learned about
+      "harmful", because the officer did not say.
+ Safeguards:
+   - A sign can lose at most a set share of its points by learning; blacklist hits and earlier police action lose least.
+   - Websites of one operator count together less than separate ones, or one gang would teach everything.
+   - The learned state is always recalculated from the list of lessons, so any lesson can be switched off and is then
+     fully gone. Nothing is changed for good.
+   - The learned state is tested on past lessons that were left out. If it does worse than the start values, it is not used.
+
+
+5. MEASURED RESULTS
+-------------------
+A. Type, on public scam pages (ScamWeb). Trained on 7 tenths of the websites, settings chosen on a second part, judged
+   once on websites never used before: 127 scam pages and 25 genuine pages whose screenshot text was read.
+   Known to the engine: address, page text and wording only, 3 of 12 inputs. It was told that the page is harmful,
+   so this measures the type alone.
+                                        now      before the retraining
+     names a type                        67%        61%
+     of those, right                     71%        65%
+     right type first                    58%        51%
+     right type among the first two      76%        72%
+   On the part used for choosing the settings a named type was right in 85% (57 pages). The 71% is the honest figure.
+   These pages were judged a second time for the retraining of 23 Dec 2026, so they are no longer completely unseen.
+   On the other part (379 pages, each judged by a model that had not seen it) the right type came first in 70%.
+   Changed: 175 more pages read, titles count less than whole pages, 2,338 words instead of 1,779, more keywords for each type,
+   also in Tamil and Hindi. 27 short pages written for a trial of these keywords: 16 right, 6 before. They are made up.
+   Weak: phishing 1 of 8, fake support 1 of 9, impersonation 0 of 4, fake social login 0 of 5, fake bank 0 of 3.
+   No pages at all for ticketing, malware, fraudulent payment, and too few for fake government and fake loan.
+   Most wrongly named pages are mix-ups of cryptocurrency and fake investment.
+
+B. Harmful or not, from the same 3 inputs: 2 of 25 genuine pages were given a scam type, none was called benign.
+   Domain age, forms, lists and infrastructure were missing here, so this is not the rate for the whole app.
+
+C. Learning (measured before the retraining, not repeated). Half of the pages were used as corrections by an officer (76), the other half judged. Mean of 8 draws.
+                                        before     after     after, with 15% wrong corrections
+     right type first                    49%        59%        57%
+     named type right                    63%        68%        72%
+     names a type                        63%        67%        60%
+     genuine page looks harmful (>50%)   69%        74%        75%
+   The last line gets worse: most corrections in this test are on scam pages. Decide genuine websites too, not only frauds.
+   On the validation part the same test showed almost no gain. Expect the benefit mostly on websites like corrected ones.
+
+D. Complaint narratives alone: right group in 57.6% of 21,871 unseen NCRP complaints (macro F1 0.38). Therefore weak.
+
+
+6. DATA USED AND THEIR LIMITS
+-----------------------------
+ ScamWeb, CC BY 4.0: titles, addresses, labels, and the text read from the screenshots. The raw page files have been
+   withdrawn by the authors (on request only) and were not used. https://huggingface.co/datasets/kirco567/ScamWeb-Dataset
+ NCRP narratives from the CyberGuard hackathon: https://github.com/Lasya-Ippagunta/CyberGuard_IndiaAI_Hackathon
+   The repository names no licence. Only word weights are kept in the app, no narrative. Ask I4C before wider use.
+
+
+RISK SCORE AND PAYMENT FLAGS (23.12.2026)
+- Red-flag percentage = flags / criteria that could be checked. Score = 100 x (1 - e^(-points/45)); points = weight x confidence x severity; flags about the same fact count 100, 50, 25 percent.
+- Why not "points found / points possible": the grave practice websites got only 16 to 38 percent, because many criteria do not fit every website. The old method can still be chosen.
+- 45, the levels and the weights were set on practice websites. They must be set again when officers have made decisions (Rules, Try without saving).
+- RBI list of payment aggregators: https://rbi.org.in/scripts/PublicationsView.aspx?Id=12043 . Instamojo and PayPal are not among the aggregators there. Banks are not in that list.
+- SEBI: since 1.10.2025 registered intermediaries have UPI IDs like name.brk@validbank. RBI: banks use .bank.in since 31.10.2025.
+- Rotating addresses (fast flux): life of the answer up to 300 s AND 3 or more networks, no delivery network (CISA advisory, April 2025).
+- A UPI handle shows the app, not the owner. "Merchant" and "personal" are signs; only the bank knows the holder.
+- Speech: abishek-aiml/ada-stt-tamil-244m (MIT), exact version in app/setup_env.py. Its authors report 4 to 6 percent wrong characters in Tamil. We have not measured it on real callers.
+
+LINKING ENGINE (23.12.2026)
+- app/graph.py, on the SQLite database of the app. Points and connections in tables; groups by union-find, joined in place as data arrives. It follows the tables by row number, so no way in can be forgotten.
+- Looked at (project pages and search results, not tried out): Splink (MIT) compares people by several columns, not suited to a free-text story. Neo4j Community (GPLv3) and OpenCTI need separate servers. Zingg (AGPL) needs Spark. Kuzu is archived. Senzing is paid. So the engine is our own; only the drawing is a library: force-graph 1.52.1 (MIT), web/vendor.
+- A connection of 50 percent or more joins groups. The weights are our settings, not measured on solved cases.
+- Similar stories: word triples, 32 MinHash values, 16 bands. Drawn as weak from about 60 percent likeness.
+- Several shared points: 1 - product of (1 - weight). A way: product of the weights.
+- Large made-up test: 10,000 complaints, 29,628 points, 30,000 connections: 40 s, one new complaint 0.3 s, group of 8,501 complaints drawn as its 260 best connected points.
+
+FAMILIES, NEXT NAMES, LETTERS (app/families.py, app/names.py)
+- Candidates: index for shared values; MinHash with one permutation (64 boxes) and 32 bands for wording and page structure; then the exact likeness. Families: Kruskal over the sureness, joined from 70 percent. A shared server or nameserver alone never joins.
+- Next names: a name is front word + own word + number + back word + ending. The share of each change was counted on 27,143 families of a public gambling list (hagezi/dns-blocklists, read on 23.12.2026; only shares are kept in app/defaults/names.json, no names of websites). Names are drawn cheapest first with a heap.
+- Measured on 3,000 other families, a quarter of the names hidden: a hidden name is among the first 40 in 54.4 percent, first 20 in 43.1, first 5 in 22.4. Changing only the ending: 39.1, 31.9, 18.2. Which names were hidden was random, not by date, so this is not a promise for tomorrow's names. Repeat: python tests/check_families.py LIST.txt
+- Earlier ideas: PREDATOR (CCS 2016), Premadoma (ACSAC 2019), dnstwist. New here: learned from families, started by what complaints show, watched, tied to evidence.
+- Letters: weighted maximum coverage, greedy with a heap (lazy). Never below 63 percent of the best plan (known proof); 400 small cases compared with all plans.
+- Speed after request 18: write-ahead log, open connections kept, readers side by side. 112 requests, 16 at once: 18.2 s before, 1.7 s after.
+- Pillow 13.0.0 has CVE-2026-137940 (ImageMath). The app does not use ImageMath; 13.1.0 could not be installed here on 23.12.2026. Raise it when it is available.
+
+LOOK OF THE APP
+Font: Anek Tamil, variable (web/fonts, SIL Open Font License 1.1, covers Tamil and Latin; the name CYBER PATROL uses width 125, weight 800). Emblem: web/tn-emblem.png, from Wikimedia Commons, "Seal of Tamil Nadu.svg". The use of the State emblem needs the permission of the department.
+Colours: white, crimson #790B13, cream #FFF0DC. Home and installer photo: web/central.webp, app/defaults/installer.png, Chennai Central by Arian Zwegers, derivative by MrPanyGoff, CC BY 2.0, Commons "Chennai train station.jpg", sky removed on the home page (web/central.webp), cropped in the installer. Sign-in photo: web/court.jpg, Madras High Court by Yoga Balaji, CC BY 3.0. Charts: Apache ECharts 6.1.0 in web/vendor (web/charts.js). All licences: web/legal.html#credits. Legal check: COMPLIANCE.md.
+
+Menu, page head and cards are arranged after the sidebar and dashboard examples of shadcn/ui (MIT). Icons: Lucide (ISC).
+
+WINDOWS SETUP
+windows/build.py makes windows/CyberPatrol-Setup.exe with NSIS 3.11. Inside: Python 3.12.15 of python-build-standalone (release 20261003, SHA-256 compared with the published list) and the Microsoft C++ runtime files of the PyPI package msvc-runtime.
+
+REQUEST 19, 23.12.2026
+   - Sources added without a key: crt.name (not tried, daily quota of the test computer used up), AnubisDB, MySSL, Internet Archive, Arquivo.pt,
+     NetworkCalc, Cloudflare security DNS, AdGuard DNS, Sinking Yachts, Tranco, ipapi.is, IPinfo, GreyNoise, Stop Forum Spam. Each answered once
+     about iana.org. Their terms of use were not checked.
+   - One-click AI: llama.cpp b13642 and Qwen GGUF files, fixed versions, SHA-256 of each compared with the publisher. Tried from start to end
+     on Linux x64 with Qwen3 0.6B (2 cores, 2 GB): 7 s download, first answer after 56 s. Windows, macOS and graphics cards: not tried.
+   - Port check: from the test computer the network answers for every port, so the check with real open ports could not be proven there.
+   - Manual: docs/make_manual.py writes web/manual.pdf.
+
+FALSE ALARMS AND OBSCURA, 24.12.2026
+   - rourab.com, a professor of cryptography, scored 27 Medium: "crypto" matched inside "Cryptography" and a payment mode that is only named
+     counted as accepted. Now: word limits; on a name of two years or more only a request for cryptocurrency counts; on a young or unknown one
+     dealing in it is enough. Page text of 633 real scam pages: 166 name cryptocurrency, 140 still count (11 with the strict rule alone).
+     167 genuine ones: 1 names it, 0 count.
+   - A hidden registrant counts only below two years. Names only checked institutions get (.edu, .ac.in, .gov.in) lower the suspicion.
+     A name of five years with under 20 points, no complaint, no list entry and no phishing look with a form is "No clear sign of fraud".
+     Weak side: a hacked old website that shows none of these signs also ends there.
+   - Tried on 25 genuine websites, captured once: 6 at Medium before, 0 after. 5 of the 25 did not show their page. The rules were adjusted
+     while looking at these websites, so this is not an independent test. All 21 stored practice fraud captures kept their level.
+   - Obscura 0.2.9, Apache 2.0, build without stealth, SHA-256 compared. Quick capture and second browser when Chromium hangs. Behind the same
+     proxy, form submission blocked, scripts without compiler (jitless). It has no sandbox like Chromium. No MHTML copy, no certificate details,
+     no phone view; some icons and pictures missing. rourab.com: 29 s with 5 linked pages, Chromium 121 s with 20. groww.in: Chromium hung
+     twice, Obscura 89 s. Tried on Linux x64 only; Windows not tried.
+
+DATABASE ON A NETWORK DISK, 24.12.2026
+The check of the forced restart failed twice, and the preview stopped once with "disk I/O error". On the network disk of the test machine the
+write-ahead log of SQLite lost the latest entries. store.on_network() now finds network disks (Linux: /proc/mounts, Windows: GetDriveType and
+\\server paths) and uses the plain journal there. On a local disk nothing changes. A connection that met a disk error is not used again.
+The Windows part is not tried on a Windows PC.
+
+AUTOMATE PAGE, 24.12.2026
+One file from left to right: import, extract, automate, results (#/automate, #/automate/CASE). No list of cases, no options: every step and
+every result file. POST cases/ID/found counts what the file holds. A single case keeps its options on its own Run tab.
+
+CAPTURE PAGE, 24.12.2026
+Long lists moved into one window in front (web/popup.js): openPanel for sections with previous and next, openExplorer for files as in an
+editor, shaButton for hashes. rourab.com with 167 files: page height 4830 -> about 1870 px at 1440 px width. The tree answer now has "links":
+the addresses not opened with the page they stand on (300 at most in older captures, 2000 in new ones).
+
+COMPLAINTS, FILES, DARK MODE, 24.12.2026
+Plan: docs/ARCHITECTURE.md. app/intake.py is the only place that writes complaints. refkey (number without spaces, signs, capitals) has a unique
+index; intake.prepare() cleans older data at the start: here 24 of 45 complaints were repeats of one practice file imported into three cases.
+Websites, captures and original files of those cases were kept. The page #/files is gone; old addresses lead to the case.
+Dark mode: style.css names colours by use, --t- words, --b- grounds, --l- lines. The light values are the old ones.
+
+ONE PLACE FOR EACH THING, INTERRUPTIONS, SPEED, 24.12.2026
+Pages: Automate starts everything (file, one complaint, one website). Families is a view of Network. No Import button on Complaints, no Website
+runner page. Case: Websites, Complaints, Links, Evidence.
+Interruptions: tests/check_interrupt.py, 17 of 17 on Linux. Found by it and by the trial: a killed app left its capture worker running
+(app/workers/watch.py ends it; the Windows way with WaitForSingleObject is not tried on Windows). Real sleep and a real cable pull were not tried,
+the loss of the connection was simulated.
+Speed (tests/bench.py, invented complaints, one run each): reading 3,000 / 12,000 complaints 9.4 / 30.4 s before, 3.5 / 13.0 s now; connecting them
+2.6 / 19.1 s before, 1.6 / 8.2 s now. parse_date tried 108 formats on every cell; now only those that can fit (36,014 dates: same answers). _story
+searched lists that grew with every copy of a text; only the first 40 ever counted (1,500 complaints: the same 5,008 connections). Domains are looked
+up while the pages open; the gain in a whole run was not measured.
+Trial with three real websites (demo/samples/three_complaints.xlsx): zerodha.com Low, stabletrader-ai.net High, account-status-restoration-2026
+.bolt.host High. 7.5 minutes. Three websites are a demonstration, not a measure of accuracy. The two bad ones were on blacklists already.
+Corrected because of it: "Named in previous internal reports" also counted public lists; cloud providers (amazonaws.com) counted as a bad
+connection; an empty page that only frames another website is now a red flag; a mild complaint no longer makes an old, calm website a fraud type.

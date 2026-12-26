@@ -1,0 +1,25 @@
+# Local environment and Python cache
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Runtime records, credentials, signing keys, and browser profiles
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# Local logs and generated packaging/test files
+*.log
+.coverage
+.pytest_cache/
+build/
+dist/
+CHECKLIST_RESULTS.md
+windows/CyberPatrol-Setup.exe
